@@ -1,0 +1,426 @@
+@import "tailwindcss";
+
+/* ── Custom CSS Variables (change here to reskin the app) ── */
+:root {
+  --color-lender-primary: #1e40af;
+  --color-admin-primary: #7c3aed;
+  --color-borrower-primary: #0d9488;
+  --color-risk-green: #22c55e;
+  --color-risk-amber: #f59e0b;
+  --color-risk-red: #ef4444;
+
+  /* ── Dark Theme Tokens ── */
+  --dk-bg-base:      #0d1117;
+  --dk-bg-surface:   #161b22;
+  --dk-bg-elevated:  #1c2128;
+  --dk-bg-hover:     #21262d;
+  --dk-border:       #30363d;
+  --dk-border-light: #21262d;
+  --dk-text-primary: #e6edf3;
+  --dk-text-secondary: #8b949e;
+  --dk-text-muted:   #6e7681;
+}
+
+@layer base {
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    font-size: 14px;
+  }
+
+  @media (min-width: 768px) {
+    html {
+      font-size: 16px;
+    }
+  }
+
+  @media (min-width: 1440px) {
+    html {
+      font-size: 18px;
+    }
+  }
+
+  body {
+    background-color: var(--dk-bg-base) !important;
+    color: var(--dk-text-primary) !important;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior: none;
+    line-height: 1.5;
+  }
+
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   DARK THEME — GLOBAL COLOR OVERRIDES
+   Remaps Tailwind light utility classes to dark
+   equivalents so no JSX changes are needed.
+   ═══════════════════════════════════════════════ */
+
+/* ── Page / Layout backgrounds ── */
+.bg-\[\#f1f5f9\],
+.bg-slate-50,
+.bg-gray-50,
+.bg-gray-100 {
+  background-color: var(--dk-bg-elevated) !important;
+}
+
+/* ── Card / Panel backgrounds ── */
+.bg-white,
+.bg-white\/95,
+.bg-white\/80 {
+  background-color: var(--dk-bg-surface) !important;
+}
+
+/* ── Subtle / nested backgrounds ── */
+.bg-slate-50\/50,
+.bg-slate-100,
+.bg-gray-50,
+.bg-blue-50\/30 {
+  background-color: var(--dk-bg-elevated) !important;
+}
+
+/* ── Topbar / Header ── */
+header.bg-white\/95,
+header[class*="bg-white"] {
+  background-color: var(--dk-bg-surface) !important;
+  border-color: var(--dk-border) !important;
+}
+
+/* ── Mobile bottom nav ── */
+nav.bg-white\/80,
+nav[class*="bg-white"] {
+  background-color: rgba(22, 27, 34, 0.95) !important;
+  border-color: var(--dk-border) !important;
+}
+
+/* ── Borders ── */
+.border-slate-100,
+.border-slate-200,
+.border-gray-100,
+.border-gray-200 {
+  border-color: var(--dk-border) !important;
+}
+
+/* divide utilities */
+.divide-y.divide-slate-100 > *,
+.divide-y.divide-gray-50 > *,
+.divide-y.divide-gray-100 > * {
+  border-color: var(--dk-border-light) !important;
+}
+
+/* ── Primary text ── */
+.text-slate-800,
+.text-slate-900,
+.text-\[\#020617\],
+.text-gray-800,
+.text-gray-900 {
+  color: var(--dk-text-primary) !important;
+}
+
+.text-slate-950 {
+  color: var(--dk-text-primary) !important;
+}
+
+/* ── Secondary / muted text ── */
+.text-slate-600,
+.text-slate-700,
+.text-gray-700,
+.text-gray-600 {
+  color: var(--dk-text-secondary) !important;
+}
+
+.text-slate-400,
+.text-slate-500,
+.text-gray-500,
+.text-gray-400 {
+  color: var(--dk-text-muted) !important;
+}
+
+/* ── Form inputs ── */
+input:not([class*="bg-"]),
+input.bg-slate-50,
+input.bg-slate-100,
+input[class*="bg-slate"] {
+  background-color: var(--dk-bg-elevated) !important;
+  color: var(--dk-text-primary) !important;
+  border-color: var(--dk-border) !important;
+}
+
+input::placeholder {
+  color: var(--dk-text-muted) !important;
+}
+
+input:focus {
+  background-color: var(--dk-bg-hover) !important;
+}
+
+select,
+select.bg-slate-50,
+select.bg-white,
+select[class*="bg-"] {
+  background-color: var(--dk-bg-elevated) !important;
+  color: var(--dk-text-primary) !important;
+  border-color: var(--dk-border) !important;
+}
+
+select option {
+  background-color: var(--dk-bg-surface) !important;
+  color: var(--dk-text-primary) !important;
+}
+
+textarea {
+  background-color: var(--dk-bg-elevated) !important;
+  color: var(--dk-text-primary) !important;
+  border-color: var(--dk-border) !important;
+}
+
+textarea::placeholder {
+  color: var(--dk-text-muted) !important;
+}
+
+/* ── Stat Cards (StatCard component) ── */
+.bg-white.rounded-\[24px\],
+.bg-white.rounded-\[32px\],
+.bg-white.rounded-3xl,
+.bg-white.rounded-2xl,
+.bg-white.rounded-\[40px\],
+.bg-white.rounded-\[48px\] {
+  background-color: var(--dk-bg-surface) !important;
+  border-color: var(--dk-border) !important;
+}
+
+/* ── Tables ── */
+thead.bg-gray-50,
+thead[class*="bg-"] {
+  background-color: var(--dk-bg-elevated) !important;
+}
+
+thead.bg-white {
+  background-color: var(--dk-bg-surface) !important;
+}
+
+tr:hover.hover\:bg-blue-50\/30,
+tr[class*="hover:bg-blue-50"] {
+  background-color: var(--dk-bg-hover) !important;
+}
+
+tr:hover.hover\:bg-slate-50\/50 {
+  background-color: var(--dk-bg-hover) !important;
+}
+
+/* ── Ghost / Outline buttons ── */
+.bg-slate-50.text-slate-400,
+button.bg-slate-50,
+a.bg-slate-50 {
+  background-color: var(--dk-bg-elevated) !important;
+  color: var(--dk-text-secondary) !important;
+  border-color: var(--dk-border) !important;
+}
+
+/* Outline btn */
+.border-slate-100.bg-white {
+  background-color: var(--dk-bg-surface) !important;
+  border-color: var(--dk-border) !important;
+}
+
+/* ── Icon containers (slate/gray bg) ── */
+.bg-slate-50.text-slate-300,
+.bg-slate-50.text-slate-400,
+.bg-gray-50 {
+  background-color: var(--dk-bg-elevated) !important;
+}
+
+/* ── Profile / user pills in topbar ── */
+.bg-slate-100.border-slate-200 {
+  background-color: var(--dk-bg-elevated) !important;
+  border-color: var(--dk-border) !important;
+}
+
+/* ── Topbar search input ── */
+.bg-slate-50.border-slate-200,
+.bg-slate-100.border-slate-200 {
+  background-color: var(--dk-bg-elevated) !important;
+  border-color: var(--dk-border) !important;
+  color: var(--dk-text-primary) !important;
+}
+
+/* ── Quick Action cards (AdminDashboard) ── */
+button.bg-white.rounded-3xl,
+button.bg-white.rounded-\[40px\],
+button[class*="bg-white"][class*="rounded"] {
+  background-color: var(--dk-bg-surface) !important;
+  border-color: var(--dk-border) !important;
+}
+
+button.bg-white.rounded-3xl:hover,
+button.bg-white.rounded-\[40px\]:hover {
+  border-color: #3b82f6 !important;
+}
+
+/* icon bg inside quick actions */
+.bg-slate-50.text-slate-400.group-hover\:bg-\[\#020617\],
+.bg-slate-50.text-slate-300 {
+  background-color: var(--dk-bg-elevated) !important;
+}
+
+/* ── Governance panel (AdminDashboard) ── */
+.bg-white.rounded-\[40px\].p-10 {
+  background-color: var(--dk-bg-surface) !important;
+  border-color: var(--dk-border) !important;
+}
+
+.bg-slate-50.rounded-\[28px\],
+.bg-slate-50\/50.rounded-\[28px\] {
+  background-color: var(--dk-bg-elevated) !important;
+  border-color: var(--dk-border) !important;
+}
+
+/* ── Modal / Dialog ── */
+.bg-white.rounded-2xl,
+div[class*="bg-white"][class*="rounded"][class*="shadow"] {
+  background-color: var(--dk-bg-surface) !important;
+}
+
+.bg-gray-100.text-gray-700 {
+  background-color: var(--dk-bg-elevated) !important;
+  color: var(--dk-text-secondary) !important;
+}
+
+/* ── Info/detail panels inside modals ── */
+.bg-gray-50.rounded-2xl,
+.bg-gray-50.rounded-3xl,
+div.bg-gray-50[class*="rounded"] {
+  background-color: var(--dk-bg-elevated) !important;
+  border-color: var(--dk-border) !important;
+}
+
+/* ── Empty state ── */
+.bg-white.rounded-\[48px\] {
+  background-color: var(--dk-bg-surface) !important;
+}
+
+/* ── PageHeader back button ── */
+button.bg-white.border-slate-100 {
+  background-color: var(--dk-bg-surface) !important;
+  border-color: var(--dk-border) !important;
+  color: var(--dk-text-secondary) !important;
+}
+
+/* ── Login page right side ── */
+.flex-1.bg-white.flex {
+  background-color: var(--dk-bg-surface) !important;
+}
+
+.border-t.border-slate-100 {
+  border-color: var(--dk-border) !important;
+}
+
+/* Quick access login buttons */
+.w-12.h-12.bg-white.border-2 {
+  background-color: var(--dk-bg-elevated) !important;
+  border-color: var(--dk-border) !important;
+  color: var(--dk-text-muted) !important;
+}
+
+/* ── Error message box on login ── */
+.bg-rose-50.border-rose-100 {
+  background-color: rgba(239, 68, 68, 0.1) !important;
+  border-color: rgba(239, 68, 68, 0.2) !important;
+}
+
+/* ── Status badge light backgrounds ── */
+.bg-blue-50 {
+  background-color: rgba(59, 130, 246, 0.12) !important;
+}
+.bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.12) !important;
+}
+.bg-rose-50 {
+  background-color: rgba(239, 68, 68, 0.12) !important;
+}
+.bg-amber-50,
+.bg-yellow-50 {
+  background-color: rgba(245, 158, 11, 0.12) !important;
+}
+.bg-purple-50,
+.bg-violet-50 {
+  background-color: rgba(124, 58, 237, 0.12) !important;
+}
+
+/* status text colors keep their hue in dark mode — no override needed */
+
+/* ── Scrollbar in dark ── */
+::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #30363d;
+  border-radius: 10px;
+}
+
+/* ── Smooth scroll ── */
+* {
+  scroll-behavior: smooth;
+}
+
+/* ── Mobile tap feedback ── */
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── Prevent layout shift on mobile when sidebar opens ── */
+body.sidebar-open {
+  overflow: hidden;
+}
+
+/* Interactive Fix */
+button,
+[role='button'],
+.cursor-pointer {
+  cursor: pointer !important;
+  user-select: none;
+  transition: transform 0.1s;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+/* ── Universal Card overrides ── */
+.bg-white.rounded-2xl {
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.3), 0 0 3px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bg-white.rounded-2xl:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.4), 0 4px 8px -2px rgba(0, 0, 0, 0.3);
+}
+
+.bg-white.rounded-2xl:active {
+  transform: translateY(0);
+}
+
+/* ── Topbar system status pill ── */
+.bg-emerald-500\/10.border-emerald-500\/20 {
+  background-color: rgba(16, 185, 129, 0.1) !important;
+  border-color: rgba(16, 185, 129, 0.2) !important;
+}
