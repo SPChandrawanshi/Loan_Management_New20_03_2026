@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { 
   Globe, 
   ShieldCheck, 
@@ -18,6 +19,7 @@ import Modal from '../../components/Modal';
 import api from '../../api/axios';
 
 export default function AdminBorrowers() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [borrowers, setBorrowers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch]       = useState('');
@@ -145,23 +147,37 @@ export default function AdminBorrowers() {
     }
   };
 
-  const [statusFilter, setStatusFilter] = useState('ALL');
+  const [statusFilter, setStatusFilter] = useState(() => {
+    const q = (searchParams.get('status') || '').toUpperCase();
+    return q === 'PENDING' || q === 'ACTIVE' ? q : 'ALL';
+  });
+
+  useEffect(() => {
+    const q = (searchParams.get('status') || '').toUpperCase();
+    setStatusFilter(q === 'PENDING' || q === 'ACTIVE' ? q : 'ALL');
+  }, [searchParams]);
 
   const handleApprove = async (id) => {
     try {
       const res = await api.put(`/admin/users/${id}/approve`, { isApproved: true });
       if (res.data.success) {
-        setBorrowers(p => p.map(b => b.id === id ? { ...b, isApproved: true, status: 'active' } : b));
+        await fetchBorrowers();
       }
     } catch (err) {
       console.error('Approve error', err);
     }
   };
 
+  const isBorrowerPending = (b) => {
+    const status = String(b.status || '').toLowerCase();
+    return !b.isApproved || status === 'pending_approval';
+  };
+
   const filtered = borrowers.filter(b => {
     const matchSearch = (b.name || '').toLowerCase().includes(search.toLowerCase()) || (b.nrc || '').includes(search);
     const matchRisk   = riskFilter === 'ALL' || b.risk === riskFilter;
-    const matchStatus = statusFilter === 'ALL' ? true : statusFilter === 'PENDING' ? (!b.isApproved || b.status === 'pending_approval') : (b.isApproved && b.status !== 'pending_approval');
+    const pending = isBorrowerPending(b);
+    const matchStatus = statusFilter === 'ALL' ? true : statusFilter === 'PENDING' ? pending : !pending;
     return matchSearch && matchRisk && matchStatus;
   });
 
@@ -232,9 +248,16 @@ export default function AdminBorrowers() {
         </select>
         <div className="flex bg-[#161b22] p-1 rounded-2xl border border-gray-100 gap-1">
           {[['ALL','All'],['PENDING','Pending'],['ACTIVE','Active']].map(([val, label]) => (
-            <button key={val} onClick={() => setStatusFilter(val)}
+            <button
+              key={val}
+              onClick={() => {
+                const next = new URLSearchParams(searchParams);
+                if (val === 'ALL') next.delete('status');
+                else next.set('status', val.toLowerCase());
+                setSearchParams(next, { replace: true });
+              }}
               className={`px-4 py-2 rounded-xl text-[9px] font-bold uppercase tracking-wider transition-all cursor-pointer ${statusFilter === val ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'}`}>
-              {label}{val === 'PENDING' ? ` (${borrowers.filter(b => !b.isApproved || b.status === 'pending_approval').length})` : ''}
+              {label}{val === 'PENDING' ? ` (${borrowers.filter(isBorrowerPending).length})` : ''}
             </button>
           ))}
         </div>
@@ -255,9 +278,11 @@ export default function AdminBorrowers() {
             </thead>
             <tbody className="divide-y divide-gray-50">
               {filtered.map(b => {
-                const activeLoans = b.loans || [];
+                const activeLoans = allLoans.filter(
+                  (l) => Number(l.userId) === Number(b.id) && (l.status || '').toUpperCase() === 'ACTIVE'
+                );
                 const totalOwed = activeLoans.reduce((s, l) => s + Number(l.currentPrincipal || 0), 0);
-                const isPending = !b.isApproved || b.status === 'pending_approval';
+                const isPending = isBorrowerPending(b);
                 return (
                 <tr key={b.id} className="hover:bg-blue-50/30 transition-colors group">
                   <td className="px-6 py-4">

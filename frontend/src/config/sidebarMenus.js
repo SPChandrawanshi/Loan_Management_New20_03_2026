@@ -41,7 +41,7 @@ export const sidebarMenus = {
       { key: 'borrowers', path: '/admin/borrowers', label: 'Borrowers', icon: Users, detail: 'Borrower accounts' },
       { key: 'agents', path: '/admin/agents', label: 'Agents', icon: Briefcase, detail: 'Partner network' },
       { key: 'staff', path: '/admin/staff', label: 'Staff', icon: UserCheck, detail: 'Internal team' },
-      { key: 'pending-users', path: '/admin/users', label: 'Pending approvals', icon: Clock, detail: 'New sign-ups' },
+      { key: 'pending-users', path: '/admin/borrowers?status=pending', label: 'Pending approvals', icon: Clock, detail: 'New sign-ups' },
       { key: 'loans-all', path: '/admin/loans', label: 'All loans', icon: CreditCard, detail: 'Full ledger' },
       { key: 'loans-pending', path: '/admin/loans?status=pending', label: 'Pending loans', icon: Clock, detail: 'Awaiting action' },
       { key: 'loans-approved', path: '/admin/loans?status=approved', label: 'Approved loans', icon: CheckCircle, detail: 'Cleared facilities' },

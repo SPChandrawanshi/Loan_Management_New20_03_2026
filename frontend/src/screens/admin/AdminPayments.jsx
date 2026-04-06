@@ -148,6 +148,13 @@ export default function AdminPayments() {
       (p.loan?.user?.name || '').toLowerCase().includes(search.toLowerCase()) ||
       (p.trxId || '').toLowerCase().includes(search.toLowerCase());
     if (statusFilter === 'ALL') return matchesSearch;
+    // status=pending is treated as verification queue (proof submitted),
+    // while filter=due handles upcoming dues with no trxId.
+    if (statusFilter === 'PENDING') {
+      const isPending = (p.status || '').toUpperCase() === 'PENDING';
+      const hasProof = String(p.trxId || '').trim().length > 0;
+      return matchesSearch && isPending && hasProof;
+    }
     if (statusFilter === 'DUE_TODAY') {
       const dueRaw = p.dueDate || p.loan?.dueDate;
       if (dueRaw) {
@@ -249,7 +256,13 @@ export default function AdminPayments() {
               {label}
               {key !== 'ALL' && (
                 <span className="ml-2 opacity-70">
-                  ({payments.filter(p => (p.status || '').toUpperCase() === key).length})
+                  ({payments.filter(p => {
+                    const status = (p.status || '').toUpperCase();
+                    if (key === 'PENDING') {
+                      return status === 'PENDING' && String(p.trxId || '').trim().length > 0;
+                    }
+                    return status === key;
+                  }).length})
                 </span>
               )}
             </button>

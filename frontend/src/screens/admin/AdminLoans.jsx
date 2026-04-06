@@ -653,17 +653,23 @@ export default function AdminLoans() {
                  </div>
                )}
 
-               {viewModal.status === 'TERMS_ACCEPTED' && (
+              {(viewModal.status === 'TERMS_ACCEPTED' || viewModal.status === 'TERMS_SET') && (
                   <div className="w-full mt-6">
-                     <div className="p-6 bg-emerald-500/10 border border-emerald-500/20 rounded-3xl mb-6">
-                        <p className="text-[10px] text-emerald-400 font-bold uppercase tracking-widest text-center">Borrower has accepted terms. Awaiting final disbursement confirmation.</p>
-                     </div>
+                     {viewModal.status === 'TERMS_ACCEPTED' ? (
+                       <div className="p-6 bg-emerald-500/10 border border-emerald-500/20 rounded-3xl mb-6">
+                          <p className="text-[10px] text-emerald-400 font-bold uppercase tracking-widest text-center">Borrower has accepted terms. Awaiting final disbursement confirmation.</p>
+                       </div>
+                     ) : (
+                       <div className="p-6 bg-amber-500/10 border border-amber-500/20 rounded-3xl mb-6">
+                          <p className="text-[10px] text-amber-400 font-bold uppercase tracking-widest text-center">Terms are already set. You can confirm disbursement directly if approval is final.</p>
+                       </div>
+                     )}
                      <button 
                        disabled={isSubmitting}
                        onClick={() => handleConfirmFunds(viewModal.id)} 
                        className="w-full py-5 bg-emerald-600 text-white rounded-[24px] text-[11px] font-bold uppercase tracking-widest hover:bg-emerald-500 transition-all shadow-xl shadow-emerald-500/20 active:scale-95 border-none cursor-pointer flex items-center justify-center gap-3"
                      >
-                        <ShieldCheck size={18} /> CONFIRM FUNDS DISBURSED
+                        <ShieldCheck size={18} /> {viewModal.status === 'TERMS_SET' ? 'APPROVE & CONFIRM FUNDS' : 'CONFIRM FUNDS DISBURSED'}
                      </button>
                   </div>
                )}
