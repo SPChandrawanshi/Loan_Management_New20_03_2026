@@ -1,0 +1,12 @@
+backend/node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/frontend_dist_file_31_03_2026/
+frontend/dish_loan_frontend/
+backend/.env
+frontend/.env
+frontend/.env.development
+*.zip
+*.mp4
+*.log
+backend/out.txt
