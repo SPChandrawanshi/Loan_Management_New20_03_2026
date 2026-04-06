@@ -1,6 +1,16 @@
 const prisma = require('../config/db');
 const settingsService = require('./settings.service');
 
+const normalizePaymentMethod = (value) => {
+  const raw = String(value || '').trim().toUpperCase();
+  if (raw === 'CASH') return 'CASH';
+  if (raw === 'WIRE') return 'WIRE';
+  if (raw === 'TRX') return 'TRX';
+  if (raw === 'MOBILE_MONEY' || raw === 'MOBILEMONEY') return 'MOBILE_MONEY';
+  if (raw === 'BANK_TRANSFER' || raw === 'BANKTRANSFER' || raw === 'BANK') return 'BANK_TRANSFER';
+  return 'CASH';
+};
+
 const applyForLoan = async (userId, data) => {
   const { 
     amount, duration, interest,
@@ -198,7 +208,7 @@ const confirmLoanFunds = async (loanId) => {
         totalCollected: monthlyInterest,
         status: 'PENDING',
         dueDate: firstDueDate,
-        method: loan.disbursementMethod || 'CASH'
+        method: normalizePaymentMethod(loan.disbursementMethod)
       }
     });
   }

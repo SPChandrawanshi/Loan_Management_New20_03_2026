@@ -271,10 +271,21 @@ export default function AdminLoans() {
      }
   };
 
+  const STATUS_GROUPS = {
+    ALL: null,
+    PENDING: ['PENDING'],
+    APPROVED: ['TERMS_SET', 'TERMS_ACCEPTED', 'FUNDS_CONFIRMED', 'APPROVED'],
+    ACTIVE: ['ACTIVE'],
+    REJECTED: ['REJECTED'],
+    COMPLETED: ['COMPLETED'],
+  };
+
   const filtered = (loans || []).filter(l => {
     const matchSearch = (l.user?.name || '').toLowerCase().includes(search.toLowerCase()) ||
       String(l.id).toLowerCase().includes(search.toLowerCase());
-    const matchStatus = statusFilter === 'ALL' || (l.status || '').toUpperCase() === statusFilter;
+    const currentStatus = (l.status || '').toUpperCase();
+    const statusBucket = STATUS_GROUPS[statusFilter];
+    const matchStatus = !statusBucket || statusBucket.includes(currentStatus);
     return matchSearch && matchStatus;
   });
 
@@ -339,7 +350,14 @@ export default function AdminLoans() {
             </div>
             <div className="relative z-10">
                <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-1 leading-none">Active Loans</p>
-               <h3 className="text-[11px] font-bold text-white tracking-tight leading-none">{loans.filter(l=>l.status==='APPROVED' || l.status==='ACTIVE').length}</h3>
+               <h3 className="text-[11px] font-bold text-white tracking-tight leading-none">
+                 {
+                   loans.filter((l) =>
+                     ['TERMS_SET', 'TERMS_ACCEPTED', 'FUNDS_CONFIRMED', 'APPROVED', 'ACTIVE']
+                       .includes((l.status || '').toUpperCase())
+                   ).length
+                 }
+               </h3>
             </div>
          </div>
          <div className="bg-[#161b22] rounded-2xl p-6 border border-[#30363d] shadow-sm flex items-center gap-6 hover:shadow-2xl transition-all group">
